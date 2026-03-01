@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "id": "ejemplo",
+      "badge": "CASO DE ÉXITO",
+      "categoria": "Tecnología",
+      "titulo": "(Ejemplo) Cliente X",
+      "descripcion": "Ejemplo editable desde CMS.",
+      "logo": "",
+      "imagen": "",
+      "stats": [
+        {
+          "valor": "99.9%",
+          "label": "Uptime"
+        }
+      ],
+      "resultados": [
+        "Resultado 1",
+        "Resultado 2"
+      ],
+      "solucion": "Resumen de solución implementada.",
+      "video_url": "",
+      "tags": [
+        "ejemplo",
+        "cloud"
+      ]
+    }
+  ]
+}

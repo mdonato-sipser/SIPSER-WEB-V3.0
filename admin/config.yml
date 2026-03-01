@@ -1,0 +1,412 @@
+backend:
+  name: git-gateway
+  branch: main
+media_folder: img/uploads
+public_folder: /img/uploads
+locale: es
+collections:
+- name: noticias
+  label: 📰 Noticias
+  files:
+  - label: Listado
+    name: listado
+    file: content/noticias.json
+    format: json
+    fields:
+    - label: Noticias
+      name: items
+      widget: list
+      summary: '{{fields.titulo}}'
+      fields:
+      - label: Título
+        name: titulo
+        widget: string
+      - label: Categoría
+        name: categoria
+        widget: select
+        options:
+        - Inteligencia Artificial
+        - Cloud & AWS
+        - Data & Analytics
+        - Ciberseguridad
+        - Productividad
+        - Casos de éxito
+        - Cultura SIPSER
+      - label: Descripción corta
+        name: descripcion
+        widget: text
+      - label: Contenido (detalle)
+        name: contenido
+        widget: markdown
+      - label: Imagen
+        name: imagen
+        widget: image
+        required: false
+      - label: Fecha
+        name: fecha
+        widget: datetime
+      - label: Tiempo de lectura
+        name: tiempo_lectura
+        widget: string
+        required: false
+      - label: Autor
+        name: autor
+        widget: string
+        required: false
+      - label: Cargo / Rol
+        name: cargo
+        widget: string
+        required: false
+      - label: Puntos clave
+        name: puntos_clave
+        widget: list
+        required: false
+- name: podcasts
+  label: 🎙️ Podcasts
+  files:
+  - label: Listado
+    name: listado
+    file: content/podcasts.json
+    format: json
+    fields:
+    - label: Podcasts
+      name: items
+      widget: list
+      summary: '{{fields.titulo}}'
+      fields:
+      - label: Título
+        name: titulo
+        widget: string
+      - label: Categoría
+        name: categoria
+        widget: select
+        options:
+        - AI
+        - Cloud
+        - Data
+        - Seguridad
+        - Producto
+        - Cultura
+        - Entrevista
+      - label: Descripción
+        name: descripcion
+        widget: text
+      - label: Episodio
+        name: episodio
+        widget: string
+        required: false
+      - label: Duración
+        name: duracion
+        widget: string
+        required: false
+      - label: Fecha
+        name: fecha
+        widget: datetime
+      - label: Imagen
+        name: imagen
+        widget: image
+        required: false
+      - label: Audio URL (mp3)
+        name: audio_url
+        widget: string
+        required: false
+      - label: Spotify URL
+        name: spotify_url
+        widget: string
+        required: false
+      - label: Publicado
+        name: publicado
+        widget: boolean
+        default: true
+- name: casos
+  label: 🏆 Casos de Éxito
+  files:
+  - label: Listado
+    name: listado
+    file: content/casos.json
+    format: json
+    fields:
+    - label: Casos de éxito
+      name: items
+      widget: list
+      summary: '{{fields.titulo}}'
+      fields:
+      - label: 'ID (slug corto, ej: link2loyalty)'
+        name: id
+        widget: string
+      - label: 'Badge (texto superior, ej: BUSINESS INTELLIGENCE)'
+        name: badge
+        widget: string
+        required: false
+      - label: Categoría
+        name: categoria
+        widget: select
+        options:
+        - Retail
+        - Finanzas
+        - Telecom
+        - Manufactura
+        - Servicios
+        - Tecnología
+        - Gobierno
+        - Salud
+        - Educación
+      - label: Título / Cliente
+        name: titulo
+        widget: string
+      - label: Descripción
+        name: descripcion
+        widget: text
+      - label: Logo (opcional)
+        name: logo
+        widget: image
+        required: false
+      - label: Imagen (opcional)
+        name: imagen
+        widget: image
+        required: false
+      - label: Stats
+        name: stats
+        widget: list
+        required: false
+        fields:
+        - label: Valor
+          name: valor
+          widget: string
+        - label: Etiqueta
+          name: label
+          widget: string
+      - label: Resultados (bullets)
+        name: resultados
+        widget: list
+        required: false
+      - label: Solución / Resumen
+        name: solucion
+        widget: text
+        required: false
+      - label: Video URL (opcional)
+        name: video_url
+        widget: string
+        required: false
+      - label: Tags (para filtros/SEO internos)
+        name: tags
+        widget: list
+        required: false
+- name: eventos
+  label: 📅 Eventos y Webinars
+  folder: content/eventos
+  extension: json
+  format: json
+  create: true
+  slug: '{{slug}}'
+  identifier_field: titulo
+  fields:
+  - label: Título
+    name: titulo
+    widget: string
+  - label: Tipo
+    name: tipo
+    widget: select
+    options:
+    - Webinar
+    - Workshop
+    - Meetup
+    - Conferencia
+  - label: Color
+    name: color
+    widget: select
+    options:
+    - cyan
+    - violet
+    - pink
+  - label: Descripción
+    name: descripcion
+    widget: text
+  - label: Fecha
+    name: fecha
+    widget: datetime
+  - label: Link registro
+    name: link
+    widget: string
+  - label: Activo
+    name: activo
+    widget: boolean
+    default: true
+- name: playbooks
+  label: 📚 Playbooks y Recursos
+  folder: content/playbooks
+  extension: json
+  format: json
+  create: true
+  slug: '{{slug}}'
+  identifier_field: titulo
+  fields:
+  - label: Título
+    name: titulo
+    widget: string
+  - label: Tipo
+    name: tipo
+    widget: select
+    options:
+    - Playbook
+    - Kit
+    - Template
+    - Guía
+    - Checklist
+  - label: Descripción
+    name: descripcion
+    widget: text
+  - label: Archivo
+    name: archivo
+    widget: file
+    required: false
+  - label: Link
+    name: link
+    widget: string
+    required: false
+  - label: Estilo botón
+    name: btn_estilo
+    widget: select
+    options:
+    - primary
+    - ghost
+  - label: Texto botón
+    name: btn_texto
+    widget: string
+    default: Descargar
+  - label: Orden
+    name: orden
+    widget: number
+    default: 0
+- name: soluciones
+  label: 💼 Soluciones
+  folder: content/soluciones
+  extension: json
+  format: json
+  create: true
+  slug: '{{slug}}'
+  identifier_field: titulo
+  fields:
+  - label: Título
+    name: titulo
+    widget: string
+  - label: Icono (emoji)
+    name: icono
+    widget: string
+  - label: Descripción
+    name: descripcion
+    widget: text
+  - label: Características
+    name: caracteristicas
+    widget: list
+    field:
+      label: Característica
+      name: caracteristica
+      widget: string
+  - label: Contenido del modal
+    name: contenido_modal
+    widget: markdown
+  - label: Orden
+    name: orden
+    widget: number
+    default: 0
+  - label: Activo
+    name: activo
+    widget: boolean
+    default: true
+- name: logos_clientes
+  label: 🖼️ Logos de Clientes
+  folder: content/logos-clientes
+  extension: json
+  format: json
+  create: true
+  slug: '{{slug}}'
+  identifier_field: nombre
+  fields:
+  - label: Nombre
+    name: nombre
+    widget: string
+  - label: Logo
+    name: logo
+    widget: image
+  - label: Orden
+    name: orden
+    widget: number
+    default: 0
+  - label: Mostrar en home
+    name: mostrar_home
+    widget: boolean
+    default: true
+- name: certificaciones
+  label: 🏅 Certificaciones
+  folder: content/certificaciones
+  extension: json
+  format: json
+  create: true
+  slug: '{{slug}}'
+  identifier_field: nombre
+  fields:
+  - label: Nombre
+    name: nombre
+    widget: string
+  - label: Imagen
+    name: imagen
+    widget: image
+  - label: Orden
+    name: orden
+    widget: number
+    default: 0
+- name: configuracion
+  label: ⚙️ Configuración
+  files:
+  - name: config_global
+    label: Configuración del Sitio
+    file: content/config.json
+    fields:
+    - label: WhatsApp
+      name: whatsapp
+      widget: object
+      fields:
+      - label: Número
+        name: numero
+        widget: string
+      - label: Mostrar botón
+        name: mostrar
+        widget: boolean
+        default: true
+    - label: Portal Cliente
+      name: portal
+      widget: object
+      fields:
+      - label: URL
+        name: url
+        widget: string
+      - label: Texto del botón
+        name: texto
+        widget: string
+    - label: Footer
+      name: footer
+      widget: object
+      fields:
+      - label: Tagline
+        name: tagline
+        widget: string
+      - label: Ciudades
+        name: ciudades
+        widget: string
+    - label: Redes Sociales
+      name: redes
+      widget: object
+      fields:
+      - label: LinkedIn
+        name: linkedin
+        widget: string
+        required: false
+      - label: Twitter
+        name: twitter
+        widget: string
+        required: false
+      - label: YouTube
+        name: youtube
+        widget: string
+        required: false

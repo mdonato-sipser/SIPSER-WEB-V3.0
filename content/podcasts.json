@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "titulo": "(Ejemplo) Episodio 01: Cloud sin humo",
+      "categoria": "Cloud",
+      "descripcion": "Ejemplo editable desde CMS.",
+      "episodio": "E01",
+      "duracion": "18:00",
+      "fecha": "2026-03-01T20:52:40.872405",
+      "imagen": "",
+      "audio_url": "",
+      "spotify_url": "",
+      "publicado": true
+    }
+  ]
+}

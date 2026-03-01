@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "titulo": "(Ejemplo) IA generativa en operaciones",
+      "categoria": "Inteligencia Artificial",
+      "descripcion": "Ejemplo editable desde CMS.",
+      "contenido": "## Edita este contenido\n\nEste es un ejemplo creado para validar el flujo del CMS.",
+      "imagen": "",
+      "fecha": "2026-03-01T20:52:40.872405",
+      "tiempo_lectura": "3 min",
+      "autor": "SIPSER Cloud",
+      "cargo": "Marketing",
+      "puntos_clave": [
+        "Editable desde Netlify CMS",
+        "Se refleja en la sección de Contenido"
+      ]
+    }
+  ]
+}

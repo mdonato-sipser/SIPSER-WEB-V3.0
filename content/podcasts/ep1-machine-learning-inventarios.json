@@ -1,0 +1,12 @@
+{
+  "publicado": true,
+  "duracion": "25 min",
+  "audio_url": "/podcasts/episode1.mp3",
+  "spotify_url": "https://open.spotify.com/episode/0g21EUrrnQn8Am0GRNNUIn?si=5a71f7650d8e4731",
+  "descripcion": "Aprende cómo optimizar la gestión de inventarios y tener respuesta clara de tu negocio con Machine Learning de AWS.",
+  "episodio": "Episode 1",
+  "categoria": "ml",
+  "imagen": "/img/uploads/ia-generativa-empresas.jpg",
+  "titulo": "¿Sobre demanda o escasez de inventarios? Prevee tus inventarios con Machine Learning",
+  "fecha": "2024-03-15T10:00:00.000Z"
+}
